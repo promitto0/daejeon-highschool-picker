@@ -6,6 +6,7 @@
 ## 바로 열기
 
 - 웹 주소: <https://promitto0.github.io/daejeon-highschool-picker/>
+- 여학생용 웹 주소: <https://promitto0.github.io/daejeon-highschool-picker/girls/> ([`girls/index.html`](girls/index.html))
 - 파일: [`index.html`](index.html) 하나로 동작합니다. 외부 라이브러리나 서버 없이 브라우저에서 열면 바로 쓸 수 있습니다.
 
 ## 3단계

@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#221A44">
+<title>대전 고교 진로 나침반 (여학생)</title>
+<style>
+/*
+  [이 페이지의 모습 — 세 가지 후보]
+  1. 별자리 천문 지도: 짙은 밤보랏빛 하늘(#221A44) + 별 노란빛(#F7CF7E)·민트빛(#9EDCCF)·장밋빛(#F6A8C9) 별자리 선 + 천체 도감의 크림색 종이 카드(#FBF6EE).
+  2. 벚꽃 담벼락 수첩: 연분홍 모눈 종이(#FCE8EE) + 자주 잉크(#5A2A4A) + 꽃잎 표시.
+  3. 음악실 악보철: 상아색 악보(#FBF6E9) + 남색 오선(#2C3E6B) + 붉은 연필.
+
+  → 고른 것: 1번 "별자리 천문 지도". 남학생용 '교실 칠판'과 소재·색이 겹치지 않으면서,
+  여학생이 밤하늘 별자리를 따라 1·2·3단계 방향을 잡고, 후보 학교는 천체 도감의
+  크림색 종이 카드로 한 장씩 집어 읽는 모습이 「여학생용 진로 나침반」에 맞다.
+  - 바탕: 밤하늘 보랏빛 #221A44 (아주 옅은 별 점과 성운 빛)
+  - 글씨: 별빛 크림 #F5EFE6, 강조는 별 노랑 #F7CF7E, 안내는 민트 #9EDCCF, 경고는 장밋빛 #F6A8C9
+  - 카드: 따뜻한 크림 종이 #FBF6EE, 글씨는 보랏빛 먹 #2A2140
+  - 다크 모드: 같은 밤하늘에 불을 낮춘 것 — 더 짙은 밤하늘(#120D26) + 어두운 보랏빛 카드(#2A2145) + 크림 글씨
+*/
+
+:root {
+  --sky: #221A44;
+  --sky-2: #17112F;
+  --line: rgba(245, 239, 230, 0.18);
+  --star: #F5EFE6;
+  --star-dim: #C3BBDD;
+  --gold: #F7CF7E;
+  --mint: #9EDCCF;
+  --rose: #F6A8C9;
+  --warn-strong: #FFD1D1;
+
+  --card: #FBF6EE;
+  --card-2: #F1E9DC;
+  --ink: #2A2140;
+  --ink-muted: #5E5475;
+  --rule: rgba(42, 33, 64, 0.14);
+
+  --amber: #D08A2E;
+  --amber-ink: #7A4A06;
+  --mint-ink: #1C5A55;
+  --warn-bg: #F8DFD6;
+  --warn-ink: #8A2F1E;
+  --reason-bg: #FBF0CD;
+  --reason-ink: #5C4309;
+  --tag-bg: #D9F0EA;
+  --tag-ink: #1C5A55;
+
+  --rank-on-bg: #221A44;
+  --rank-on-fg: #F7CF7E;
+  --card-shadow: 0 3px 0 rgba(0, 0, 0, 0.30), 0 10px 22px rgba(0, 0, 0, 0.24);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sky: #120D26;
+    --sky-2: #0B0819;
+    --line: rgba(238, 234, 224, 0.16);
+    --star: #EEEAE0;
+    --star-dim: #A9A2C4;
+    --gold: #F8D587;
+    --mint: #A9E3D6;
+    --rose: #F7B4D2;
+    --warn-strong: #FFD1D1;
+
+    --card: #2A2145;
+    --card-2: #342A53;
+    --ink: #F1ECDF;
+    --ink-muted: #BDB4D3;
+    --rule: rgba(241, 236, 223, 0.16);
+
+    --amber: #F1C85C;
+    --amber-ink: #F1C85C;
+    --mint-ink: #A9E3D6;
+    --warn-bg: rgba(242, 120, 100, 0.18);
+    --warn-ink: #FFB9A8;
+    --reason-bg: rgba(247, 207, 126, 0.16);
+    --reason-ink: #F8DDA0;
+    --tag-bg: rgba(158, 220, 207, 0.16);
+    --tag-ink: #B7E9DF;
+
+    --rank-on-bg: #F7CF7E;
+    --rank-on-fg: #221A44;
+    --card-shadow: 0 3px 0 rgba(0, 0, 0, 0.45), 0 10px 22px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: var(--sky);
+  color: var(--star);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* 별 점과 성운 빛 — pure CSS, no outside images */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 65% 40% at 15% 6%, rgba(246, 168, 201, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 35% at 88% 30%, rgba(158, 220, 207, 0.09), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 30% 90%, rgba(247, 207, 126, 0.07), transparent 70%),
+    radial-gradient(circle, rgba(245, 239, 230, 0.72) 0 1.1px, transparent 1.5px),
+    radial-gradient(circle, rgba(245, 239, 230, 0.42) 0 0.9px, transparent 1.3px);
+  background-size: auto, auto, auto, 173px 157px, 251px 229px;
+  background-position: 0 0, 0 0, 0 0, 14px 22px, 77px 93px;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: calc(10px + env(safe-area-inset-top)) 14px calc(44px + env(safe-area-inset-bottom));
+  min-width: 0;
+}
+
+/* ───────── Hero ───────── */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 2px 12px;
+  min-width: 0;
+}
+.compass { width: 52px; height: 52px; flex: none; }
+.compass .ring { stroke: var(--star); }
+.compass .ring2 { stroke: var(--star); }
+.compass .needle-y { fill: var(--gold); }
+.compass .needle-s { fill: var(--rose); }
+.compass .hub { fill: var(--sky); stroke: var(--gold); }
+.compass .spark { fill: var(--gold); }
+.hero h1 {
+  margin: 0;
+  font-family: Jua, Pretendard, sans-serif;
+  font-weight: 400;
+  font-size: clamp(23px, 6.2vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--star);
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.hero h1 .h1-tag {
+  font-size: 0.66em;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.hero p {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--star-dim);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* ───────── Summary bar (상단 요약 바) ───────── */
+.summary-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 12px;
+  min-width: 0;
+}
+.sum-counts { display: flex; flex-wrap: wrap; gap: 6px; }
+.sum-count {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: rgba(245, 239, 230, 0.05);
+  color: var(--star);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sum-count b {
+  font-family: Jua, Pretendard, sans-serif;
+  font-weight: 400;
+  font-size: 17px;
+  color: var(--gold);
+  line-height: 1;
+}
+.sum-ranks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+.sum-rank {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--line);
+  background: transparent;
+  color: var(--star-dim);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  min-width: 0;
+  text-align: left;
+}
+.sum-rank.filled {
+  border-style: solid;
+  border-color: var(--gold);
+  color: var(--star);
+  background: rgba(247, 207, 126, 0.09);
+}
+.sr-n {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--sky-2);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 12px;
+  color: var(--gold);
+  line-height: 1;
+}
+.sr-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* ───────── Sticky stepper ───────── */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--sky);
+  margin: 0 -14px 14px;
+  padding: 6px 14px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 4px 4px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: rgba(245, 239, 230, 0.04);
+  color: var(--star);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 0;
+  white-space: nowrap;
+  transition: transform 0.08s ease, background-color 0.15s ease;
+}
+.step-n {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  border: 1.5px solid currentColor;
+  line-height: 1;
+}
+.step[aria-selected="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #221A44;
+}
+.step[aria-selected="true"] .step-n {
+  background: #221A44;
+  color: var(--gold);
+  border-color: #221A44;
+}
+
+/* ───────── Panels & headings ───────── */
+.panel { min-width: 0; }
+.lead {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--star-dim);
+}
+.lead b { color: var(--star); font-weight: 700; }
+
+.sec-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 10px;
+  font-family: Jua, Pretendard, sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--star);
+  letter-spacing: -0.01em;
+}
+.sec-title:first-of-type { margin-top: 6px; }
+.sec-n {
+  font-size: 15px;
+  color: var(--gold);
+  border: 1.5px solid var(--gold);
+  border-radius: 8px;
+  padding: 1px 7px 2px;
+  line-height: 1.2;
+}
+.sec-hint {
+  font-family: Pretendard, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--star-dim);
+  letter-spacing: 0;
+}
+
+.panel-title {
+  margin: 4px 0 2px;
+  font-family: Jua, Pretendard, sans-serif;
+  font-weight: 400;
+  font-size: clamp(22px, 5.5vw, 28px);
+  line-height: 1.2;
+  color: var(--star);
+}
+.panel-sub {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--star-dim);
+}
+
+/* ───────── Tab 1 option buttons ───────── */
+.opt-grid { display: grid; gap: 8px; min-width: 0; }
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 13px;
+  border-radius: 13px;
+  border: 1.5px solid var(--line);
+  background: rgba(245, 239, 230, 0.035);
+  color: var(--star);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.opt .box {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 2px solid var(--star-dim);
+  display: grid;
+  place-items: center;
+  color: #221A44;
+}
+.opt .box svg { opacity: 0; transition: opacity 0.12s ease; }
+.opt[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #221A44;
+}
+.opt[aria-pressed="true"] .box {
+  border-color: #221A44;
+  background: #221A44;
+  color: var(--gold);
+}
+.opt[aria-pressed="true"] .box svg { opacity: 1; }
+.opt-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.opt-label { font-size: 15px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.opt-desc { font-size: 12px; font-weight: 500; color: var(--star-dim); line-height: 1.4; overflow-wrap: anywhere; }
+.opt[aria-pressed="true"] .opt-desc { color: rgba(34, 26, 68, 0.75); }
+
+.conflict-hint {
+  margin: 12px 0 0;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1.5px solid var(--rose);
+  background: rgba(246, 168, 201, 0.08);
+  color: var(--star);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.cta-row { margin: 22px 0 6px; display: flex; justify-content: stretch; }
+.btn-primary {
+  width: 100%;
+  min-height: 58px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  border: none;
+  background: var(--gold);
+  color: #221A44;
+  font-family: Jua, Pretendard, sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28);
+  transition: transform 0.08s ease;
+}
+.btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28); }
+
+/* ───────── Tab 2 filters & notice ───────── */
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--gold);
+  background: rgba(247, 207, 126, 0.08);
+}
+.notice p { margin: 0; flex: 1 1 200px; font-size: 13px; line-height: 1.55; color: var(--star); }
+.notice strong { color: var(--gold); }
+.notice-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--gold);
+  color: #221A44;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.filters { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; min-width: 0; }
+.filter-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: rgba(245, 239, 230, 0.04);
+  color: var(--star);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.08s ease, background-color 0.15s ease;
+}
+.filter-chip[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #221A44;
+}
+
+.reco-meta {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--star-dim);
+}
+
+.guide {
+  border: 1.5px solid var(--mint);
+  border-radius: 14px;
+  background: rgba(158, 220, 207, 0.06);
+  margin: 0 0 14px;
+  min-width: 0;
+}
+.guide summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--star);
+  line-height: 1.4;
+}
+.guide summary::-webkit-details-marker { display: none; }
+.guide summary::before {
+  content: "+";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--mint);
+  color: var(--mint);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+.guide[open] summary::before { content: "–"; }
+.guide-body {
+  padding: 0 14px 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--star);
+}
+.guide-body p { margin: 0 0 8px; }
+.guide-body p:last-child { margin-bottom: 0; }
+.guide-body strong { color: var(--gold); font-weight: 800; }
+.guide-body .guide-warn { color: var(--rose); font-weight: 700; }
+
+/* ───────── School cards ───────── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 13px;
+  align-items: stretch;
+  min-width: 0;
+}
+.card {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.card.is-ranked { box-shadow: 0 0 0 2.5px var(--gold), var(--card-shadow); }
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.card-title { min-width: 0; }
+.school-name {
+  margin: 0;
+  font-family: Jua, Pretendard, sans-serif;
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.rank-flag {
+  font-family: Pretendard, sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: var(--sky);
+  color: var(--gold);
+  padding: 3px 8px;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; min-width: 0; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  background: rgba(42, 33, 64, 0.07);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.badge.type { font-weight: 800; }
+.t-general { background: #E2EFE0; color: #2C5A30; }
+.t-jagong { background: #DCEEFA; color: #1C4E72; }
+.t-oego { background: #ECE3F8; color: #4B2E7A; }
+.t-science, .t-youngjae { background: #D8E7F6; color: #1D4A78; }
+.t-meister { background: #FBE2D2; color: #7A3A12; }
+.t-arts { background: #FBE0EC; color: #7A2048; }
+.badge.note { background: var(--sky); color: var(--gold); }
+.badge.round { background: transparent; border: 1px solid var(--rule); color: var(--ink); }
+.badge.round.early { border-color: #C95848; color: #A53A2A; background: #FBE6E0; }
+
+.score {
+  --p: 0;
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--amber) calc(var(--p) * 1%), var(--rule) 0);
+}
+.score-in {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--card);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1px;
+  padding-top: 13px;
+}
+.score-in .num {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 19px;
+  line-height: 1;
+  color: var(--amber-ink);
+}
+.score-in .pct { font-size: 10.5px; font-weight: 800; color: var(--ink-muted); }
+.score.empty { background: var(--rule); }
+.score.empty .score-in { padding-top: 12px; }
+.score.empty .num { color: var(--ink-muted); font-size: 17px; }
+
+.loc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  min-width: 0;
+}
+.pin-ic { width: 15px; height: 15px; flex: none; color: var(--ink-muted); }
+.loc-text { overflow-wrap: anywhere; }
+.dist-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--card-2);
+  color: var(--ink-muted);
+}
+.dist-pill.d-near { background: var(--reason-bg); color: var(--reason-ink); }
+.dist-pill.d-yuseong { background: var(--tag-bg); color: var(--tag-ink); }
+.dist-pill.d-far { background: var(--warn-bg); color: var(--warn-ink); }
+.dist-pill.d-chungnam { background: var(--tag-bg); color: var(--tag-ink); }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0 8px;
+}
+.fact { background: var(--card-2); border-radius: 10px; padding: 7px 8px; min-width: 0; }
+.fact span { display: block; font-size: 10.5px; line-height: 1.25; color: var(--ink-muted); font-weight: 600; }
+.fact b { display: block; font-size: 14px; font-weight: 800; color: var(--ink); margin-top: 2px; line-height: 1.3; overflow-wrap: anywhere; }
+
+.traits { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.tag.reason { background: var(--reason-bg); color: var(--reason-ink); }
+.tag.reason.sky { background: var(--tag-bg); color: var(--tag-ink); }
+.tag.warn { background: var(--warn-bg); color: var(--warn-ink); }
+
+.card .rank-btns { margin-top: auto; padding-top: 12px; }
+.rank-btns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  min-width: 0;
+}
+.rank-btn {
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.15s ease;
+}
+.rank-btn.on {
+  background: var(--rank-on-bg);
+  border-color: var(--rank-on-bg);
+  color: var(--rank-on-fg);
+}
+
+.fineprint {
+  margin: 16px 0 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--star-dim);
+}
+
+/* ───────── Tab 3 board ───────── */
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 13px;
+  align-items: stretch;
+  min-width: 0;
+}
+.slot {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.slot.empty {
+  background: transparent;
+  border: 1.5px dashed var(--line);
+  box-shadow: none;
+  color: var(--star);
+}
+.slot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.slot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--sky);
+  color: var(--gold);
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 15px;
+  line-height: 1.25;
+}
+.slot-badge b { font-weight: 400; font-size: 17px; line-height: 1; }
+.slot.empty .slot-badge { opacity: 0.65; }
+.slot-score { font-size: 12px; font-weight: 800; color: var(--amber-ink); }
+.slot-name {
+  margin: 0 0 4px;
+  font-family: Jua, Pretendard, sans-serif;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.slot-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 6px 0 2px; }
+.slot-empty p { margin: 0; font-size: 14px; color: var(--star-dim); }
+
+.cmp { margin: 10px 0 0; display: grid; min-width: 0; }
+.cmp > div {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px dashed var(--rule);
+  min-width: 0;
+}
+.cmp dt { font-size: 11.5px; line-height: 1.4; color: var(--ink-muted); font-weight: 700; padding-top: 1px; }
+.cmp dd { margin: 0; font-size: 13px; line-height: 1.5; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+
+.slot .tags { margin-top: 10px; }
+
+.slot-change {
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: transform 0.08s ease;
+}
+.slot.empty .slot-change { border-color: var(--gold); color: var(--gold); }
+
+.rules-box { display: grid; gap: 10px; margin-top: 6px; min-width: 0; }
+.rule {
+  border: 1.5px solid var(--mint);
+  border-radius: 14px;
+  padding: 13px 15px;
+  background: rgba(158, 220, 207, 0.07);
+  color: var(--star);
+  min-width: 0;
+}
+.rule.calm { border-style: dashed; border-color: var(--line); background: rgba(245, 239, 230, 0.03); color: var(--star-dim); }
+.rule.warn { border-color: var(--rose); background: rgba(246, 168, 201, 0.08); }
+.rule-k {
+  display: block;
+  margin-bottom: 4px;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 15px;
+  color: var(--mint);
+  line-height: 1.3;
+}
+.rule.warn .rule-k { color: var(--rose); }
+.rule p { margin: 0; font-size: 14px; line-height: 1.62; overflow-wrap: anywhere; }
+.rule strong { color: var(--gold); font-weight: 800; }
+.rule.warn strong { color: var(--warn-strong); }
+
+.memo-box {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 15px 14px;
+  margin-top: 18px;
+  box-shadow: var(--card-shadow);
+  min-width: 0;
+}
+.memo-box label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 18px;
+  color: var(--ink);
+}
+.memo-box textarea {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  border-radius: 12px;
+  border: 1.5px solid var(--rule);
+  background: var(--card-2);
+  color: var(--ink);
+  padding: 11px 12px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.memo-box textarea::placeholder { color: var(--ink-muted); }
+.memo-box textarea:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 3px rgba(208, 138, 46, 0.20); }
+.memo-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.ask-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 16px;
+  min-height: 64px;
+  padding: 13px 18px;
+  border-radius: 16px;
+  background: var(--gold);
+  color: #221A44;
+  text-decoration: none;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28);
+  transition: transform 0.08s ease;
+}
+.ask-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28); }
+.ask-title { font-family: Jua, Pretendard, sans-serif; font-size: 19px; font-weight: 400; line-height: 1.25; }
+.ask-sub { font-size: 12px; font-weight: 700; opacity: 0.78; }
+
+.reset-row { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.link-btn {
+  min-height: 44px;
+  padding: 0 6px;
+  border: none;
+  background: transparent;
+  color: var(--star-dim);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.reset-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: var(--star); }
+.reset-confirm button {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--star);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#resetYes { border-color: var(--rose); color: var(--rose); }
+
+.page-foot {
+  margin: 26px 0 0;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--star-dim);
+}
+
+/* ───────── press feedback & focus ───────── */
+.opt:active, .filter-chip:active, .rank-btn:active, .step:active,
+.sum-rank:active, .sum-count:active, .slot-change:active, .notice-btn:active, .link-btn:active {
+  transform: scale(0.98);
+}
+:focus-visible { outline: 2.5px solid var(--gold); outline-offset: 2px; }
+.ask-btn:focus-visible, .btn-primary:focus-visible { outline-color: var(--star); }
+
+/* ───────── Wider screens ───────── */
+@media (min-width: 720px) {
+  .wrap { padding-left: 22px; padding-right: 22px; }
+  .sticky-nav { margin-left: -22px; margin-right: -22px; padding-left: 22px; padding-right: 22px; }
+  .summary-bar { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+  .sum-ranks { grid-template-columns: repeat(3, minmax(150px, 1fr)); flex: 0 1 520px; }
+  .step { font-size: 14px; min-height: 48px; }
+  .opt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lead { font-size: 14px; }
+  .cta-row { justify-content: flex-start; }
+  .btn-primary { width: auto; min-width: 320px; }
+  .memo-box textarea { min-height: 110px; }
+}
+
+@media (min-width: 1020px) {
+  .board-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <svg class="compass" viewBox="0 0 64 64" aria-hidden="true">
+      <circle class="ring" cx="32" cy="32" r="28" fill="none" stroke-width="2.2" stroke-dasharray="2.5 5" stroke-linecap="round"/>
+      <circle class="ring2" cx="32" cy="32" r="21" fill="none" stroke-width="1.3" opacity="0.45"/>
+      <path class="needle-y" d="M32 9 L37.5 32 L32 32 Z"/>
+      <path class="needle-s" d="M32 9 L26.5 32 L32 32 Z"/>
+      <path class="needle-y" d="M32 55 L37.5 32 L32 32 Z" opacity="0.55"/>
+      <path class="needle-s" d="M32 55 L26.5 32 L32 32 Z" opacity="0.55"/>
+      <circle class="hub" cx="32" cy="32" r="3.2" stroke-width="1.6"/>
+      <path class="spark" d="M54 7 l1.4 3.4 3.4 1.4 -3.4 1.4 -1.4 3.4 -1.4 -3.4 -3.4 -1.4 3.4 -1.4 z"/>
+      <path class="spark" d="M8 46 l1 2.4 2.4 1 -2.4 1 -1 2.4 -1 -2.4 -2.4 -1 2.4 -1 z"/>
+    </svg>
+    <div>
+      <h1>대전 고교 진로 나침반 <span class="h1-tag">(여학생)</span></h1>
+      <p>지족동에서 통학할 여학생 고교 · 대전 22곳 + 충남 공주 1곳 · 2026 공시 기준</p>
+    </div>
+  </header>
+
+  <!-- 상단 요약 바 -->
+  <div class="summary-bar" aria-label="지금까지 고른 내용 요약">
+    <div class="sum-counts">
+      <button type="button" class="sum-count" data-goto="1"><span>꿈</span><b id="cntDream">0</b></button>
+      <button type="button" class="sum-count" data-goto="1"><span>좋아요</span><b id="cntLike">0</b></button>
+      <button type="button" class="sum-count" data-goto="1"><span>피해요</span><b id="cntDislike">0</b></button>
+    </div>
+    <div class="sum-ranks" id="sumRanks"></div>
+  </div>
+
+  <!-- 3단계 스텝 -->
+  <div class="sticky-nav">
+    <nav class="stepper" role="tablist" aria-label="진행 단계">
+      <button type="button" class="step" role="tab" id="tab-1" data-tab="1" aria-controls="panel-1" aria-selected="true">
+        <span class="step-n">1</span><span class="step-label">성향</span>
+      </button>
+      <button type="button" class="step" role="tab" id="tab-2" data-tab="2" aria-controls="panel-2" aria-selected="false">
+        <span class="step-n">2</span><span class="step-label">맞춤 추천</span>
+      </button>
+      <button type="button" class="step" role="tab" id="tab-3" data-tab="3" aria-controls="panel-3" aria-selected="false">
+        <span class="step-n">3</span><span class="step-label">순위 보드</span>
+      </button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ───────── 탭 1: 내 성향 & 호불호 ───────── -->
+    <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" data-panel="1">
+      <p class="lead">방향을 고르면 <b>② 맞춤 추천</b>의 학교 점수가 바로 다시 매겨져요. 모든 항목은 <b>복수 선택</b>할 수 있고, 아무것도 고르지 않아도 전체 학교를 볼 수 있어요.</p>
+
+      <h2 class="sec-title"><span class="sec-n">01</span> 희망 진로 · 관심 분야 <span class="sec-hint">복수 선택</span></h2>
+      <div class="opt-grid" id="dreamOpts"></div>
+
+      <h2 class="sec-title"><span class="sec-n">02</span> 이런 학교가 좋아요 <span class="sec-hint">복수 선택</span></h2>
+      <div class="opt-grid" id="likeOpts"></div>
+
+      <h2 class="sec-title"><span class="sec-n">03</span> 이건 피하고 싶어요 <span class="sec-hint">복수 선택</span></h2>
+      <div class="opt-grid" id="dislikeOpts"></div>
+
+      <p class="conflict-hint" id="conflictHint" hidden></p>
+
+      <div class="cta-row">
+        <button type="button" class="btn-primary" id="goRecommend">추천 학교 보기 →</button>
+      </div>
+    </section>
+
+    <!-- ───────── 탭 2: 맞춤 고교 추천 ───────── -->
+    <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" data-panel="2" hidden>
+      <h2 class="panel-title">맞춤 고교 추천</h2>
+      <p class="panel-sub">희망 진로·선호·비선호를 골라 둔 대로 점수를 계산해 잘 맞는 순서로 보여 줘요. 카드 아래 <b>[1순위] [2순위] [3순위]</b>를 눌러 바로 담아 보세요.</p>
+
+      <div class="notice" id="noCondNotice">
+        <p>아직 고른 조건이 없어서 <strong>통학 가까운 순</strong>으로 보여 주고 있어요. 1단계에서 성향을 고르면 학교마다 <strong>맞춤 점수</strong>가 매겨져요.</p>
+        <button type="button" class="notice-btn" data-goto="1">성향 고르기</button>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="학교 범위 필터"></div>
+      <p class="reco-meta" id="recoCount"></p>
+
+      <details class="guide" id="girlsGuide" open>
+        <summary>여학생 지원 가능 범위 — 자사고·충남권은 꼭 확인하세요</summary>
+        <div class="guide-body">
+          <p><strong>대전에는 여학생이 지원할 수 있는 자사고가 없어요.</strong> 대전의 자사고인 대전대성고·대전대신고는 남고예요.</p>
+          <p><strong>충남권에서도 대전 여학생이 지원할 수 없는 학교가 있어요.</strong> 북일고는 남고이고, 충남삼성고와 충남 소재 자공고(공주고·논산여고 등)는 충남 거주 요건이 있어 대전 거주 여학생은 지원할 수 없어요.</p>
+          <p>대신 충남권에서는 전국단위 자율학교인 <strong>공주사대부고</strong>(여학생 타시도 37명 모집) 등에 지원할 수 있어요.</p>
+          <p class="guide-warn">공주사대부고는 전국단위 일반고(자율학교)라 대전 관내 일반고와 동시 지원할 수 없고, 1개교만 단독으로 지원해야 해요.</p>
+        </div>
+      </details>
+
+      <div class="cards" id="cards"></div>
+      <p class="fineprint">※ 2026 학교알리미·NEIS·대전교육청 2027 요강 기반 정리(충남권 학교는 2026 전형 기준). 선택과목 수·학급당 인원 등 수치는 해마다 조금씩 달라질 수 있어요.</p>
+    </section>
+
+    <!-- ───────── 탭 3: 나의 1·2·3순위 보드 ───────── -->
+    <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" data-panel="3" hidden>
+      <h2 class="panel-title">나의 1·2·3순위 보드</h2>
+      <p class="panel-sub">고른 학교를 같은 항목으로 나란히 비교해 보세요. 순위는 ② 맞춤 추천 카드에서 언제든 바꿀 수 있어요.</p>
+
+      <div class="board-grid" id="board"></div>
+
+      <h2 class="sec-title" style="margin-top:22px;">지원·배정 규칙 안내 <span class="sec-hint">고른 순위에 따라 자동</span></h2>
+      <div class="rules-box" id="rulesBox"></div>
+
+      <div class="memo-box">
+        <label for="hsgMemo">나의 한 줄 메모</label>
+        <textarea id="hsgMemo" maxlength="300" rows="3" placeholder="예: 2학년 때 배우고 싶은 과목, 통학 방법(버스·지하철), 함께 가고 싶은 친구, 기숙사 생각…"></textarea>
+        <div class="memo-foot"><span>1·2·3순위와 함께 저장돼요</span><span id="memoCount">0자</span></div>
+      </div>
+
+      <a class="ask-btn" href="prompt:대전 고교 진로 나침반(여학생) 앱에서 고른 1·2·3순위 학교 바탕으로 조언해 줘">
+        <span class="ask-title">픽클에게 1·2·3순위 조언 받기</span>
+        <span class="ask-sub">지금 고른 내용을 바탕으로 바로 물어봐요</span>
+      </a>
+
+      <div class="reset-row">
+        <button type="button" class="link-btn" id="resetBtn">처음부터 다시 고르기</button>
+        <div class="reset-confirm" id="resetConfirm" hidden>
+          <span>저장된 성향·순위·메모를 모두 지울까요?</span>
+          <button type="button" id="resetYes">지우기</button>
+          <button type="button" id="resetNo">취소</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <p class="page-foot">대전 고교 진로 나침반 (여학생) · 2026 학교알리미 · NEIS · 대전교육청 2027 요강 정리</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ───────── 선택지 정의 ───────── */
+  const DREAMS = [
+    { id: 'politics', label: '정치·외교·사회·법', desc: '정치인·외교관·법조인·사회 분야' },
+    { id: 'business', label: '경영·경제·금융', desc: '기업 경영·경제·금융' },
+    { id: 'medical', label: '의학·생명·자연과학', desc: '의사·생명과학·연구' },
+    { id: 'engineering', label: '공학·IT·AI·소프트웨어', desc: '개발자·엔지니어·AI' },
+    { id: 'humanities', label: '인문·어학·미디어', desc: '어문·국제·언론·미디어' },
+    { id: 'arts', label: '예술·디자인·음악', desc: '미술·디자인·음악·무용' },
+    { id: 'explore', label: '아직 탐색 중', desc: '폭넓은 진로 탐색' }
+  ];
+
+  const LIKES = [
+    { id: 'girls', label: '여고 분위기 선호', desc: '여학생끼리 편안한 환경' },
+    { id: 'coed', label: '남녀공학 분위기 선호', desc: '남학생·여학생이 함께' },
+    { id: 'near', label: '집(지족동)에서 가까운 통학 거리', desc: '걸어서 또는 유성구 안에서 통학' },
+    { id: 'club', label: '토론·학생회·동아리 활동 활발', desc: '' },
+    { id: 'electives', label: '선택과목 다양·수시 유리', desc: '' },
+    { id: 'academic', label: '정시·면학 분위기', desc: '' },
+    { id: 'smallclass', label: '소수정예·세심한 지도', desc: '' },
+    { id: 'dorm', label: '타지역 기숙사·자립형 생활 가능', desc: '충남 공주 등 기숙사 학교도 고려' }
+  ];
+
+  const DISLIKES = [
+    { id: 'far', label: '왕복 1시간 이상 먼 통학', desc: '' },
+    { id: 'anti_girls', label: '여고(남학생 없는 환경) 싫음', desc: '' },
+    { id: 'admission_burden', label: '특목·자율고 서류·면접 부담', desc: '' },
+    { id: 'pressure', label: '과도한 학습 압박·경쟁', desc: '' },
+    { id: 'small_school', label: '학급 인원이 너무 적은 소규모 학교', desc: '' }
+  ];
+
+  const FILTERS = [
+    { id: 'all', label: '전체' },
+    { id: 'yuseong', label: '유성구(근거리)' },
+    { id: 'girls', label: '대전 여고' },
+    { id: 'coed', label: '대전 공학·자공고' },
+    { id: 'special', label: '대전 특목·영재·예술' },
+    { id: 'chungnam', label: '충남권' }
+  ];
+
+  const SPECIAL_TYPES = ['외고', '과학고', '영재학교', '마이스터고', '예술고'];
+  const TYPE_CLASS = {
+    '일반고': 't-general', '자공고': 't-jagong',
+    '외고': 't-oego', '과학고': 't-science', '영재학교': 't-youngjae',
+    '마이스터고': 't-meister', '예술고': 't-arts'
+  };
+  const DIST_ORDER = { near: 0, yuseong: 1, daedeok: 2, seogu: 3, far: 4, chungnam: 5 };
+  const DREAM_TAGS = {
+    politics: '정치·사회 과목 풍부',
+    business: '경영·경제 과목 풍부',
+    medical: '의예·생명과학 강점',
+    engineering: '공학·IT·SW 강점',
+    humanities: '인문·어학 강점',
+    arts: '예술·디자인·음악 특화'
+  };
+
+  /* ───────── 대전·충남권 고교 데이터 (여학생 지원 가능 23곳) ───────── */
+  const SCHOOLS = [
+    /* ── 유성구 일반고·자공고 (9) ── */
+    {
+      id: 'yuseonggirls', short: '유성여고', name: '유성여자고', type: '일반고', region: '대전', est: '사립', gender: '여고',
+      district: '유성구', loc: '지족동·은구비로', dist: 'near', distLabel: '도보·근거리',
+      roundBadge: '후기', roundDetail: '후기 · 12월 원서',
+      grade1: 164, electives: 33, classSize: 20.0,
+      traits: '지족동 은구비로의 여고. 선택과목 33개를 운영하고 기하 과목을 개설해요. 1학년 164명, 학급당 20.0명.',
+      subj: { politics: 1, business: 1, medical: 1, engineering: 2, humanities: 2, arts: 0 },
+      clubs: true, acad: 1
+    },
+    {
+      id: 'banseok', short: '반석고', name: '대전반석고', type: '일반고', region: '대전', est: '공립', gender: '공학',
+      district: '유성구', loc: '지족동·반석', dist: 'near', distLabel: '도보·근거리',
+      roundBadge: '후기', roundDetail: '후기 · 12월 원서',
+      grade1: 279, electives: 33, classSize: 25.7,
+      traits: '수과학 진로선택 과목 6개를 따로 운영해요. 지족동에서 걸어 다닐 수 있는 동네 일반고(1학년 279명).',
+      subj: { politics: 1, business: 1, medical: 2, engineering: 2, humanities: 1, arts: 0 },
+      clubs: true, acad: 1
+    },
+    {
+      id: 'jijok', short: '지족고', name: '대전지족고', type: '일반고', region: '대전', est: '공립', gender: '공학',
+      district: '유성구', loc: '지족동·노은', dist: 'near', distLabel: '도보·근거리',
+      roundBadge: '후기', roundDetail: '후기 · 12월 원서',
+      grade1: 314, electives: 32, classSize: 26.9,
+      traits: '경영·경제 권장과목이 유성구에서 가장 많아요(10/12). 1학년 314명.',
+      subj: { politics: 1, business: 3, medical: 1, engineering: 1, humanities: 2, arts: 0 },
+      clubs: true, acad: 1
+    },
+    {
+      id: 'noeun', short: '노은고', name: '대전노은고', type: '자공고', typeNote: '자공고 2.0', region: '대전', est: '공립', gender: '공학',
+      district: '유성구', loc: '노은동', dist: 'near', distLabel: '도보·근거리',
+      roundBadge: '후기', roundDetail: '후기 · 12월 원서',
+      grade1: 231, electives: 34, classSize: 25.9,
+      traits: '자율형 공립고 2.0. 전기전자·SW 권장과목이 유성구에서 가장 많아요(9/12), 선택과목 34개.',
+      subj: { politics: 1, business: 2, medical: 1, engineering: 3, humanities: 1, arts: 0 },
+      clubs: true, acad: 1
+    },
+    {
+      id: 'daedeok', short: '대덕고', name: '대덕고', type: '일반고', region: '대전', est: '공립', gender: '공학',
+      district: '유성구', loc: '도룡동', dist: 'yuseong', distLabel: '유성구 내',
+      roundBadge: '후기', roundDetail: '후기 · 12월 원서',
+      grade1: 170, electives: 32, classSize: 17.0,
+      traits: '의예·생명과학 권장과목이 유성구에서 가장 많아요(9/12). 학급당 17.0명 소규모 학급.',
+      subj: { politics: 1, business: 1, medical: 3, engineering: 2, humanities: 1, arts: 0 },
+      clubs: true, acad: 1
+    },
+    {
+      id: 'doan', short: '도안고', name: '대전도안고', type: '일반고', region: '대전', est: '공립', gender: '공학',
+      district: '유성구', loc: '원신흥동', dist: 'yuseong', distLabel: '유성구 내',
+      roundBadge: '후기', roundDetail: '후기 · 12월 원서',
+      grade1: 321, electives: 31, classSize: 27.0,
+      traits: '수과학 진로선택 과목 6개를 운영해요. 1학년 321명.',
+      subj: { politics: 1, business: 1, medical: 2, engineering: 2, humanities: 1, arts: 0 },
+      clubs: true, acad: 1
+    },
+    {
+      id: 'yongsan', short: '용산고', name: '대전용산고', type: '일반고', region: '대전', est: '공립', gender: '공학',
+      district: '유성구', loc: '용산동', dist: 'yuseong', distLabel: '유성구 내',
+      roundBadge: '후기', roundDetail: '후기 · 12월 원서',
+      grade1: 261, electives: 30, classSize: 24.5,
+      traits: '선택과목 30개, 학급당 24.5명.',
+      subj: { politics: 1, business: 1, medical: 1, engineering: 1, humanities: 1, arts: 0 },
+      clubs: true, acad: 1
+    },
+    {
+      id: 'jeonmin', short: '전민고', name: '대전전민고', type: '일반고', region: '대전', est: '공립', gender: '공학',
+      district: '유성구', loc: '전민동', dist: 'yuseong', distLabel: '유성구 내',
+      roundBadge: '후기', roundDetail: '후기 · 12월 원서',
+      grade1: 192, electives: 35, classSize: 20.4,
+      traits: '선택과목 35개로 유성구 일반고 중 가장 많아요. 학급당 20.4명.',
+      subj: { politics: 2, business: 2, medical: 2, engineering: 2, humanities: 2, arts: 0 },
+      clubs: true, acad: 1
+    },
+    {
+      id: 'jungil', short: '중일고', name: '중일고', type: '일반고', region: '대전', est: '사립', gender: '공학',
+      district: '유성구', loc: '관평동', dist: 'yuseong', distLabel: '유성구 내',
+      roundBadge: '후기', roundDetail: '후기 · 12월 원서',
+      grade1: 216, electives: 30, classSize: 26.3,
+      traits: '유성구 관평동의 사립 일반고. 선택과목 30개.',
+      subj: { politics: 1, business: 1, medical: 1, engineering: 1, humanities: 1, arts: 0 },
+      clubs: false, acad: 1
+    },
+
+    /* ── 서구·중구·동구·대덕구 주요 여고·공학·자공고 (8) ── */
+    {
+      id: 'dunsan', short: '둔산여고', name: '대전둔산여자고', type: '일반고', region: '대전', est: '공립', gender: '여고',
+      district: '서구', loc: '둔산동', dist: 'seogu', distLabel: '서구',
+      roundBadge: '후기', roundDetail: '후기 · 12월 원서',
+      grade1: 208, electives: 32, classSize: 17.8,
+      traits: '서구 둔산동의 공립 여고. 동아리 56개로 서구에서 가장 많고 선택과목 32개를 운영해요. 학급당 17.8명.',
+      subj: { politics: 1, business: 1, medical: 1, engineering: 1, humanities: 2, arts: 1 },
+      clubs: true, acad: 1
+    },
+    {
+      id: 'seodaejeongirls', short: '서대전여고', name: '서대전여자고', type: '일반고', region: '대전', est: '사립', gender: '여고',
+      district: '서구', loc: '', dist: 'seogu', distLabel: '서구',
+      roundBadge: '후기', roundDetail: '후기 · 12월 원서',
+      grade1: 142, electives: 31, classSize: 16.5,
+      traits: '서구의 사립 여고. 선택과목 31개, 학급당 16.5명 소규모.',
+      subj: { politics: 1, business: 1, medical: 1, engineering: 1, humanities: 2, arts: 1 },
+      clubs: true, acad: 1
+    },
+    {
+      id: 'seoil', short: '서일여고', name: '서일여자고', type: '일반고', region: '대전', est: '사립', gender: '여고',
+      district: '서구', loc: '', dist: 'seogu', distLabel: '서구',
+      roundBadge: '후기', roundDetail: '후기 · 12월 원서',
+      grade1: 153, electives: 28, classSize: 18.9,
+      traits: '서구의 사립 여고. 선택과목 28개, 학급당 18.9명.',
+      subj: { politics: 1, business: 1, medical: 1, engineering: 1, humanities: 1, arts: 1 },
+      clubs: true, acad: 1
+    },
+    {
+      id: 'mannyeon', short: '만년고', name: '대전만년고', type: '일반고', region: '대전', est: '공립', gender: '공학',
+      district: '서구', loc: '만년동', dist: 'seogu', distLabel: '서구',
+      roundBadge: '후기', roundDetail: '후기 · 12월 원서',
+      grade1: 207, electives: 34, classSize: null,
+      traits: '서구 만년동의 일반고. 선택과목 34개.',
+      subj: { politics: 1, business: 2, medical: 1, engineering: 1, humanities: 1, arts: 0 },
+      clubs: true, acad: 1
+    },
+    {
+      id: 'dunwon', short: '둔원고', name: '대전둔원고', type: '일반고', region: '대전', est: '공립', gender: '공학',
+      district: '서구', loc: '갈마동', dist: 'seogu', distLabel: '서구',
+      roundBadge: '후기', roundDetail: '후기 · 12월 원서',
+      grade1: 251, electives: 30, classSize: null,
+      traits: '서구 갈마동의 일반고. 선택과목 30개.',
+      subj: { politics: 1, business: 1, medical: 1, engineering: 1, humanities: 1, arts: 0 },
+      clubs: false, acad: 1
+    },
+    {
+      id: 'daejeongirls', short: '대전여고', name: '대전여자고', type: '자공고', typeNote: '자공고 2.0', region: '대전', est: '공립', gender: '여고',
+      district: '동구', loc: '', dist: 'far', distLabel: '동구·원거리',
+      roundBadge: '후기', roundDetail: '후기 · 12월 원서',
+      grade1: null, electives: null, classSize: null,
+      traits: '2025년 자율형 공립고 2.0 지정. 동구의 공립 여고.',
+      subj: { politics: 1, business: 1, medical: 1, engineering: 1, humanities: 2, arts: 0 },
+      clubs: true, acad: 1
+    },
+    {
+      id: 'seongmo', short: '성모여고', name: '대전성모여자고', type: '일반고', region: '대전', est: '사립', gender: '여고',
+      district: '중구', loc: '대흥동', dist: 'far', distLabel: '중구·원거리',
+      roundBadge: '후기', roundDetail: '후기 · 12월 원서',
+      grade1: null, electives: null, classSize: null,
+      traits: '중구 대흥동의 사립 여고.',
+      subj: { politics: 1, business: 1, medical: 1, engineering: 1, humanities: 2, arts: 1 },
+      clubs: true, acad: 1
+    },
+    {
+      id: 'songchon', short: '송촌고', name: '대전송촌고', type: '자공고', typeNote: '자공고 2.0', region: '대전', est: '공립', gender: '공학',
+      district: '대덕구', loc: '', dist: 'daedeok', distLabel: '대덕구·원거리',
+      roundBadge: '후기', roundDetail: '후기 · 12월 원서',
+      grade1: null, electives: null, classSize: null,
+      traits: '2025년 자율형 공립고 2.0 지정. 대덕구의 남녀공학 자공고.',
+      subj: { politics: 1, business: 1, medical: 1, engineering: 2, humanities: 1, arts: 0 },
+      clubs: true, acad: 1
+    },
+
+    /* ── 대전 특목고·영재학교·예술고 (5) ── */
+    {
+      id: 'oego', short: '대전외고', name: '대전외국어고', type: '외고', typeNote: '특목고', region: '대전', est: '공립', gender: '공학',
+      district: '서구', loc: '내동', dist: 'seogu', distLabel: '서구',
+      roundBadge: '후기 12월', roundDetail: '후기 · 12월 원서 · 자기주도학습전형',
+      grade1: 250, electives: null, classSize: null,
+      traits: '영어·제2외국어·인문사회·정치외교 진로가 강해요. 2027 경쟁률 1.54:1로 여학생 비율이 높아요. 정원 250명.',
+      subj: { politics: 3, business: 2, medical: 0, engineering: 0, humanities: 3, arts: 0 },
+      clubs: true, acad: 2
+    },
+    {
+      id: 'science-high', short: '대전과학고', name: '대전과학고', type: '영재학교', typeNote: '전국단위', region: '대전', est: '공립', gender: '공학',
+      district: '유성구', loc: '어은동·과학로', dist: 'yuseong', distLabel: '유성구 내',
+      roundBadge: '전기 5월', roundDetail: '전기 · 5월 원서 (전국단위)', early: true,
+      grade1: 90, electives: null, classSize: null,
+      traits: '전국단위 영재학교, 이공계 영재. 중복 지원 가능, 정원 90명.',
+      subj: { politics: 0, business: 0, medical: 3, engineering: 3, humanities: 0, arts: 0 },
+      clubs: false, acad: 3
+    },
+    {
+      id: 'dongsin', short: '동신과학고', name: '대전동신과학고', type: '과학고', typeNote: '특목고', region: '대전', est: '공립', gender: '공학',
+      district: '동구', loc: '마산동', dist: 'far', distLabel: '동구·원거리',
+      roundBadge: '전기 8월', roundDetail: '전기 · 8월 원서 · 자기주도학습전형(면접)', early: true,
+      grade1: 80, electives: null, classSize: null,
+      traits: '동구 마산동의 과학고. 자기주도학습전형·면접, 정원 80명.',
+      subj: { politics: 0, business: 0, medical: 3, engineering: 3, humanities: 0, arts: 0 },
+      clubs: false, acad: 3
+    },
+    {
+      id: 'dsm', short: '대덕SW고', name: '대덕소프트웨어마이스터고', type: '마이스터고', typeNote: '특목고', region: '대전', est: '공립', gender: '공학',
+      district: '유성구', loc: '가정북로', dist: 'yuseong', distLabel: '유성구 내',
+      roundBadge: '전기 10월', roundDetail: '전기 · 10월 원서', early: true,
+      grade1: 64, electives: null, classSize: 15,
+      traits: 'SW·AI 실무·취업 특화 마이스터고. 학급당 15명, 정원 64명.',
+      subj: { politics: 0, business: 0, medical: 0, engineering: 3, humanities: 0, arts: 0 },
+      clubs: false, acad: 2
+    },
+    {
+      id: 'arts', short: '대전예술고', name: '대전예술고', type: '예술고', typeNote: '일반고 예체능계', region: '대전', est: '사립', gender: '공학',
+      district: '유성구', loc: '상대동', dist: 'yuseong', distLabel: '유성구 내',
+      roundBadge: '전기 10월', roundDetail: '전기 · 10월 원서', early: true,
+      grade1: null, electives: null, classSize: null,
+      traits: '음악·미술·무용 특화 예술고(일반고 예체능계). 유성구 상대동, 전기 전형.',
+      subj: { politics: 0, business: 0, medical: 0, engineering: 0, humanities: 1, arts: 3 },
+      clubs: true, acad: 1
+    },
+
+    /* ── 충남권 (대전 여학생 지원 가능 1) ── */
+    {
+      id: 'gongjusa', short: '공주사대부고', name: '공주사대부고', type: '일반고', typeNote: '전국단위 자율학교', region: '충남', est: '국립', gender: '공학',
+      district: '충남 공주', loc: '', dist: 'chungnam', distLabel: '충남권',
+      roundBadge: '후기 12월', roundDetail: '후기 · 12월 원서',
+      grade1: 150, quota: 75, quotaGirls: 37, electives: null, classSize: null,
+      dorm: true, alone: true,
+      traits: '국립 공주대 부설. 기숙사 운영, 서울대 수시 강점. 정원 150명 중 타시도 75명, 여학생 별도 정원 37명.',
+      subj: { politics: 1, business: 1, medical: 2, engineering: 2, humanities: 2, arts: 0 },
+      clubs: true, acad: 2
+    }
+  ];
+
+  /* ───────── 저장소 키 (키별 개별 저장) ───────── */
+  const KEYS = ['hsg_student_dream', 'hsg_likes', 'hsg_dislikes', 'hsg_rank_1', 'hsg_rank_2', 'hsg_rank_3', 'hsg_memo'];
+
+  const state = {
+    tab: 1,
+    filter: 'all',
+    dreams: [],
+    likes: [],
+    dislikes: [],
+    ranks: [null, null, null]
+  };
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsRemove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function byId(id) { for (var i = 0; i < SCHOOLS.length; i++) { if (SCHOOLS[i].id === id) return SCHOOLS[i]; } return null; }
+  function $(id) { return document.getElementById(id); }
+
+  function readArr(key, allowed) {
+    var out = [];
+    try {
+      var raw = JSON.parse(lsGet(key) || '[]');
+      if (!Array.isArray(raw)) return [];
+      for (var i = 0; i < raw.length; i++) {
+        var v = raw[i];
+        if (typeof v === 'string' && allowed.indexOf(v) >= 0 && out.indexOf(v) < 0) out.push(v);
+      }
+    } catch (e) { return []; }
+    return out;
+  }
+
+  function loadState() {
+    state.dreams = readArr('hsg_student_dream', DREAMS.map(function (d) { return d.id; }));
+    state.likes = readArr('hsg_likes', LIKES.map(function (d) { return d.id; }));
+    state.dislikes = readArr('hsg_dislikes', DISLIKES.map(function (d) { return d.id; }));
+    var seen = {};
+    state.ranks = [1, 2, 3].map(function (n) {
+      var id = lsGet('hsg_rank_' + n);
+      if (!id || !byId(id) || seen[id]) return null;
+      seen[id] = true;
+      return id;
+    });
+  }
+
+  /* ───────── 점수 계산 ───────── */
+  function hasConditions() {
+    return state.dreams.length > 0 || state.likes.length > 0 || state.dislikes.length > 0;
+  }
+
+  function exploreScore(s) {
+    var e = s.electives;
+    if (e == null) return 2;
+    if (e >= 34) return 3;
+    if (e >= 31) return 2;
+    return 1;
+  }
+
+  function maxRawFor() {
+    var m = 20;
+    if (state.dreams.length) m += 30;
+    var L = state.likes;
+    if (L.indexOf('girls') >= 0) m += 8;
+    if (L.indexOf('coed') >= 0) m += 8;
+    if (L.indexOf('near') >= 0) m += 12;
+    if (L.indexOf('club') >= 0) m += 8;
+    if (L.indexOf('electives') >= 0) m += 10;
+    if (L.indexOf('academic') >= 0) m += 10;
+    if (L.indexOf('smallclass') >= 0) m += 10;
+    if (L.indexOf('dorm') >= 0) m += 12;
+    return m;
+  }
+
+  function computeMatch(s) {
+    var L = state.likes, D = state.dislikes;
+    var reasons = [], warns = [];
+    var raw = 20;
+    var i, d;
+
+    if (state.dreams.length) {
+      var sum = 0;
+      for (i = 0; i < state.dreams.length; i++) {
+        d = state.dreams[i];
+        sum += (d === 'explore' ? exploreScore(s) : (s.subj[d] || 0));
+      }
+      raw += (sum / state.dreams.length) * 10;
+      for (i = 0; i < state.dreams.length; i++) {
+        d = state.dreams[i];
+        if (d === 'explore') {
+          if (exploreScore(s) >= 2) reasons.push('선택과목 넓게 탐색');
+        } else if ((s.subj[d] || 0) >= 2) {
+          reasons.push(DREAM_TAGS[d]);
+        }
+      }
+    }
+
+    if (L.indexOf('girls') >= 0 && s.gender === '여고') { raw += 8; reasons.push('여고 분위기'); }
+    if (L.indexOf('coed') >= 0 && s.gender === '공학') { raw += 8; reasons.push('남녀공학'); }
+    if (L.indexOf('near') >= 0) {
+      if (s.dist === 'near') { raw += 12; reasons.push('통학 가까움'); }
+      else if (s.dist === 'yuseong') raw += 6;
+      else if (s.dist === 'daedeok') raw += 3;
+      else if (s.dist === 'seogu') raw += 0;
+      else if (s.dist === 'far') raw -= 8;
+      else if (s.dist === 'chungnam') raw -= 6;
+    }
+    if (L.indexOf('dorm') >= 0 && s.dorm) { raw += 12; reasons.push('기숙사·자립형 생활 가능'); }
+    if (L.indexOf('club') >= 0) {
+      if (s.clubs) { raw += 8; reasons.push('동아리·토론 활발'); }
+      else raw += 2;
+    }
+    if (L.indexOf('electives') >= 0) {
+      var e = s.electives;
+      if (e != null && e >= 35) { raw += 10; reasons.push('선택과목 다양·수시 유리'); }
+      else if (e != null && e >= 34) { raw += 9; reasons.push('선택과목 다양·수시 유리'); }
+      else if (e != null && e >= 32) { raw += 7; reasons.push('선택과목 다양·수시 유리'); }
+      else if (e != null && e >= 30) raw += 4;
+      else raw += 3;
+    }
+    if (L.indexOf('academic') >= 0) {
+      if (s.acad >= 3) { raw += 10; reasons.push('면학·정시 분위기'); }
+      else if (s.acad === 2) { raw += 8; reasons.push('면학·정시 분위기'); }
+      else if (s.acad === 1) raw += 3;
+    }
+    if (L.indexOf('smallclass') >= 0) {
+      var c = s.classSize;
+      if (c != null && c <= 17) { raw += 10; reasons.push('소수정예·세심한 지도'); }
+      else if (c != null && c <= 20) { raw += 9; reasons.push('소수정예·세심한 지도'); }
+      else if (c != null && c <= 22) { raw += 6; reasons.push('소수정예·세심한 지도'); }
+      else if (c != null && c <= 25) raw += 3;
+      else raw += 1;
+    }
+
+    var special = SPECIAL_TYPES.indexOf(s.type) >= 0;
+    var applyBurden = special || !!s.alone;
+    if (D.indexOf('far') >= 0) {
+      if (s.dist === 'far') { raw -= 12; warns.push('주의: 먼 통학'); }
+      else if (s.dist === 'chungnam') { raw -= 10; warns.push('주의: 먼 통학'); }
+    }
+    if (D.indexOf('anti_girls') >= 0 && s.gender === '여고') { raw -= 9; warns.push('주의: 여고'); }
+    if (D.indexOf('admission_burden') >= 0 && applyBurden) { raw -= 10; warns.push('주의: 서류·면접 부담'); }
+    if (D.indexOf('pressure') >= 0) {
+      if (s.acad >= 3) { raw -= 8; warns.push('주의: 경쟁 분위기'); }
+      else if (s.acad === 2) { raw -= 5; warns.push('주의: 경쟁 분위기'); }
+      else if (special) raw -= 3;
+    }
+    if (D.indexOf('small_school') >= 0) {
+      var c2 = s.classSize;
+      if (c2 != null && c2 <= 17) { raw -= 10; warns.push('주의: 소규모 학급'); }
+      else if (c2 != null && c2 <= 20) { raw -= 5; warns.push('주의: 소규모 학급'); }
+    }
+
+    raw = Math.max(0, raw);
+    var pct = null;
+    if (hasConditions()) {
+      pct = Math.max(5, Math.min(99, Math.round(raw / maxRawFor() * 100)));
+    }
+    return {
+      raw: raw,
+      pct: pct,
+      reasons: reasons.filter(function (v, idx) { return reasons.indexOf(v) === idx; }),
+      warns: warns.filter(function (v, idx) { return warns.indexOf(v) === idx; })
+    };
+  }
+
+  function inFilter(s, f) {
+    if (f === 'all') return true;
+    if (f === 'yuseong') return s.region === '대전' && s.district === '유성구';
+    if (f === 'girls') return s.region === '대전' && s.gender === '여고';
+    if (f === 'coed') return s.region === '대전' && s.gender === '공학' && (s.type === '일반고' || s.type === '자공고');
+    if (f === 'special') return s.region === '대전' && SPECIAL_TYPES.indexOf(s.type) >= 0;
+    if (f === 'chungnam') return s.region === '충남';
+    return true;
+  }
+
+  /* ───────── 렌더링: 요약 바 ───────── */
+  function renderSummary() {
+    $('cntDream').textContent = state.dreams.length;
+    $('cntLike').textContent = state.likes.length;
+    $('cntDislike').textContent = state.dislikes.length;
+    $('sumRanks').innerHTML = state.ranks.map(function (id, i) {
+      var s = id ? byId(id) : null;
+      return '<button type="button" class="sum-rank ' + (s ? 'filled' : '') + '" data-goto="3" aria-label="' + (i + 1) + '순위 ' + (s ? s.name : '비어 있음') + '">' +
+        '<span class="sr-n">' + (i + 1) + '</span>' +
+        '<span class="sr-name">' + (s ? s.short : '비어 있음') + '</span>' +
+        '</button>';
+    }).join('');
+  }
+
+  /* ───────── 렌더링: 탭 1 ───────── */
+  var CHECK_SVG = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 8.5 L6.5 12 L13.5 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function optionHtml(kind, item) {
+    return '<button type="button" class="opt" data-kind="' + kind + '" data-id="' + item.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true">' + CHECK_SVG + '</span>' +
+      '<span class="opt-text"><span class="opt-label">' + item.label + '</span>' +
+      (item.desc ? '<span class="opt-desc">' + item.desc + '</span>' : '') +
+      '</span></button>';
+  }
+
+  function buildOptions() {
+    $('dreamOpts').innerHTML = DREAMS.map(function (d) { return optionHtml('dream', d); }).join('');
+    $('likeOpts').innerHTML = LIKES.map(function (d) { return optionHtml('like', d); }).join('');
+    $('dislikeOpts').innerHTML = DISLIKES.map(function (d) { return optionHtml('dislike', d); }).join('');
+  }
+
+  function renderTab1() {
+    var opts = document.querySelectorAll('.opt');
+    for (var i = 0; i < opts.length; i++) {
+      var b = opts[i];
+      var arr = b.dataset.kind === 'dream' ? state.dreams : (b.dataset.kind === 'like' ? state.likes : state.dislikes);
+      b.setAttribute('aria-pressed', arr.indexOf(b.dataset.id) >= 0 ? 'true' : 'false');
+    }
+    var msgs = [];
+    if (state.likes.indexOf('girls') >= 0 && state.dislikes.indexOf('anti_girls') >= 0) {
+      msgs.push('‘여고 분위기 선호’를 좋아하면서 ‘여고(남학생 없는 환경) 싫음’을 함께 골랐어요. 점수에는 비선호가 조금 더 크게 반영돼요.');
+    }
+    var hint = $('conflictHint');
+    hint.hidden = msgs.length === 0;
+    hint.textContent = msgs.join(' ');
+  }
+
+  /* ───────── 렌더링: 탭 2 ───────── */
+  function badgesHtml(s) {
+    var h = '<span class="badge type ' + TYPE_CLASS[s.type] + '">' + s.type + '</span>';
+    if (s.typeNote) h += '<span class="badge note">' + s.typeNote + '</span>';
+    h += '<span class="badge">' + s.est + ' · ' + (s.gender === '공학' ? '남녀공학' : '여고') + '</span>';
+    h += '<span class="badge round' + (s.early ? ' early' : '') + '">' + s.roundBadge + '</span>';
+    return h;
+  }
+
+  function scoreHtml(m) {
+    if (m.pct == null) {
+      return '<div class="score empty" aria-hidden="true"><div class="score-in"><span class="num">?</span></div></div>';
+    }
+    return '<div class="score" style="--p:' + m.pct + '" role="img" aria-label="매칭 ' + m.pct + '퍼센트">' +
+      '<div class="score-in"><span class="num">' + m.pct + '</span><span class="pct">%</span></div></div>';
+  }
+
+  function tagsHtml(m) {
+    var parts = [];
+    for (var i = 0; i < m.reasons.length; i++) parts.push('<span class="tag reason">✓ ' + m.reasons[i] + '</span>');
+    for (var j = 0; j < m.warns.length; j++) parts.push('<span class="tag warn">! ' + m.warns[j] + '</span>');
+    return parts.length ? '<div class="tags">' + parts.join('') + '</div>' : '';
+  }
+
+  function cardHtml(s, m) {
+    var rankIdx = state.ranks.indexOf(s.id);
+    var rankFlag = rankIdx >= 0 ? '<span class="rank-flag">' + (rankIdx + 1) + '순위</span>' : '';
+    var locText = s.loc ? (s.district + ' ' + s.loc) : s.district;
+    var rankBtns = [1, 2, 3].map(function (r) {
+      var on = state.ranks[r - 1] === s.id;
+      return '<button type="button" class="rank-btn' + (on ? ' on' : '') + '" data-id="' + s.id + '" data-rank="' + r + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + r + '순위</button>';
+    }).join('');
+    return '<article class="card' + (rankIdx >= 0 ? ' is-ranked' : '') + '" data-id="' + s.id + '">' +
+      '<div class="card-top">' +
+        '<div class="card-title">' +
+          '<h3 class="school-name">' + s.name + rankFlag + '</h3>' +
+          '<div class="badges">' + badgesHtml(s) + '</div>' +
+        '</div>' +
+        scoreHtml(m) +
+      '</div>' +
+      '<div class="loc-row">' +
+        '<svg class="pin-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.4A7 7 0 0 0 5 9.6C5 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.6" r="2.4" fill="currentColor"/></svg>' +
+        '<span class="loc-text">' + locText + '</span>' +
+        '<span class="dist-pill d-' + s.dist + '">' + s.distLabel + '</span>' +
+      '</div>' +
+      '<div class="facts">' +
+        '<div class="fact"><span>2학년 선택과목</span><b>' + (s.electives != null ? s.electives + '개' : '미공시') + '</b></div>' +
+        '<div class="fact"><span>1학년 정원</span><b>' + (s.grade1 != null ? s.grade1 + '명' : '—') + '</b></div>' +
+        '<div class="fact"><span>학급당</span><b>' + (s.classSize != null ? s.classSize + '명' : '—') + '</b></div>' +
+      '</div>' +
+      '<p class="traits">' + s.traits + '</p>' +
+      tagsHtml(m) +
+      '<div class="rank-btns" role="group" aria-label="' + s.name + ' 순위 선택">' + rankBtns + '</div>' +
+    '</article>';
+  }
+
+  function renderTab2() {
+    $('filters').innerHTML = FILTERS.map(function (f) {
+      return '<button type="button" class="filter-chip" data-filter="' + f.id + '" aria-pressed="' + (state.filter === f.id ? 'true' : 'false') + '">' + f.label + '</button>';
+    }).join('');
+
+    var cond = hasConditions();
+    $('noCondNotice').hidden = cond;
+
+    var list = SCHOOLS.filter(function (s) { return inFilter(s, state.filter); }).map(function (s) {
+      return { s: s, m: computeMatch(s) };
+    });
+
+    if (cond) {
+      list.sort(function (a, b) {
+        return (b.m.raw - a.m.raw) || (DIST_ORDER[a.s.dist] - DIST_ORDER[b.s.dist]) || a.s.name.localeCompare(b.s.name, 'ko');
+      });
+    } else {
+      list.sort(function (a, b) {
+        return (DIST_ORDER[a.s.dist] - DIST_ORDER[b.s.dist]) || a.s.name.localeCompare(b.s.name, 'ko');
+      });
+    }
+
+    $('recoCount').textContent = list.length + '곳 · ' + (cond ? '조건에 잘 맞는 순' : '통학 가까운 순');
+    $('cards').innerHTML = list.map(function (x) { return cardHtml(x.s, x.m); }).join('');
+  }
+
+  /* ───────── 렌더링: 탭 3 ───────── */
+  function cmpHtml(s) {
+    var genderTxt = s.gender === '공학' ? '남녀공학' : '여고';
+    var typeLine = s.type + (s.typeNote ? ' · ' + s.typeNote : '') + ' · ' + s.est + ' · ' + genderTxt;
+    var baseLoc = s.loc ? (s.district + ' ' + s.loc) : s.district;
+    var locLine = (s.distLabel && s.distLabel !== s.district) ? (baseLoc + ' · ' + s.distLabel) : baseLoc;
+    var gradeTxt = s.grade1 != null ? (s.grade1 + '명' + (s.quota ? ' (타시도 ' + s.quota + '명' + (s.quotaGirls ? ' · 여학생 ' + s.quotaGirls + '명' : '') + ')' : '')) : '—';
+    return '<dl class="cmp">' +
+      '<div><dt>유형</dt><dd>' + typeLine + '</dd></div>' +
+      '<div><dt>위치</dt><dd>' + locLine + '</dd></div>' +
+      '<div><dt>전형 시기</dt><dd>' + s.roundDetail + '</dd></div>' +
+      '<div><dt>2학년 선택과목</dt><dd>' + (s.electives != null ? s.electives + '개 (2026 공시)' : '미공시') + '</dd></div>' +
+      '<div><dt>1학년 정원</dt><dd>' + gradeTxt + '</dd></div>' +
+      '<div><dt>학급당 인원</dt><dd>' + (s.classSize != null ? s.classSize + '명' : '—') + '</dd></div>' +
+      '<div><dt>핵심 강점</dt><dd>' + s.traits + '</dd></div>' +
+    '</dl>';
+  }
+
+  function renderTab3() {
+    $('board').innerHTML = [0, 1, 2].map(function (i) {
+      var id = state.ranks[i];
+      var s = id ? byId(id) : null;
+      if (!s) {
+        return '<div class="slot empty">' +
+          '<div class="slot-top"><span class="slot-badge"><b>' + (i + 1) + '</b>순위</span></div>' +
+          '<div class="slot-empty">' +
+            '<p>아직 ' + (i + 1) + '순위가 비어 있어요.</p>' +
+            '<button type="button" class="slot-change" data-goto="2">학교 고르러 가기</button>' +
+          '</div></div>';
+      }
+      var m = computeMatch(s);
+      return '<div class="slot">' +
+        '<div class="slot-top">' +
+          '<span class="slot-badge"><b>' + (i + 1) + '</b>순위</span>' +
+          (m.pct != null ? '<span class="slot-score">매칭 ' + m.pct + '%</span>' : '') +
+        '</div>' +
+        '<h3 class="slot-name">' + s.name + '</h3>' +
+        '<div class="badges">' + badgesHtml(s) + '</div>' +
+        cmpHtml(s) +
+        tagsHtml(m) +
+        '<button type="button" class="slot-change" data-goto="2">순위 바꾸기</button>' +
+      '</div>';
+    }).join('');
+    renderRules();
+  }
+
+  function renderRules() {
+    var chosen = state.ranks.filter(Boolean).map(byId).filter(Boolean);
+    var box = $('rulesBox');
+    if (!chosen.length) {
+      box.innerHTML = '<div class="rule calm"><p>1·2·3순위를 고르면 <strong>지원·배정 규칙</strong>을 여기에 자동으로 알려 드려요.</p></div>';
+      return;
+    }
+    var blocks = [];
+    var i;
+
+    /* 1) 전국단위 자율학교(일반고 유형): 단독 지원 경고 */
+    var aloneSchools = chosen.filter(function (s) { return s.alone; });
+    if (aloneSchools.length) {
+      var aloneNames = [];
+      for (i = 0; i < aloneSchools.length; i++) if (aloneNames.indexOf(aloneSchools[i].name) < 0) aloneNames.push(aloneSchools[i].name);
+      var conflictSchools = chosen.filter(function (s) { return s.region === '대전' && aloneSchools.indexOf(s) < 0; });
+      var extra = '';
+      if (conflictSchools.length) {
+        extra = ' 지금 보드에 함께 고른 ' + conflictSchools.map(function (s) { return s.name; }).join('·') + '와(과)는 같이 지원할 수 없어요.';
+      }
+      blocks.push({
+        cls: 'warn',
+        k: '단독 지원 필요',
+        html: '<strong>' + aloneNames.join('·') + '</strong>는 전국단위 자율학교(일반고 유형)예요. <strong>대전 관내 일반고와 동시 지원할 수 없고, 1개교만 단독으로 지원해야 해요.</strong> 공주사대부고는 여학생 타시도 별도 정원 37명 안에서 모집해요.' + extra
+      });
+    }
+
+    /* 2) 대전외고: 후기 특목고 */
+    var oego = chosen.filter(function (s) { return s.type === '외고'; })[0];
+    if (oego) {
+      blocks.push({
+        cls: '',
+        k: '대전외고 · 특목고(외고)',
+        html: '대전외국어고는 후기 특목고예요. 일반고와 동시 지원할 때는 <strong>1희망에 일반고를 쓸 수 없고, 2~5희망에 일반고 4곳을 적어야 해요.</strong> 자기주도학습전형(서류·면접)이 있어요.'
+      });
+    }
+
+    /* 3) 전기 전형 학교 */
+    var early = chosen.filter(function (s) { return s.early; });
+    if (early.length) {
+      blocks.push({
+        cls: '',
+        k: '전기 전형 안내',
+        html: '전기 전형 학교는 후기 일반고(12월)보다 먼저 원서를 내며, <strong>전기학교는 1곳만 지원 가능해요</strong>(영재학교인 대전과학고는 중복 지원 가능).'
+      });
+    }
+
+    /* 4) 대전 일반고·자공고만 고른 경우 */
+    var generalOnly = chosen.every(function (s) { return s.region === '대전' && (s.type === '일반고' || s.type === '자공고'); });
+    if (generalOnly) {
+      blocks.push({
+        cls: '',
+        k: '대전 일반고 배정 방식',
+        html: '대전 일반고는 <strong>희망 배정 60%(1~5희망 선 복수지원 후 추첨) + 지리 배정 40%</strong>로 배정돼요. 내신 성적은 합격자 선발에만 쓰이고 학교 배정은 추첨이에요.'
+      });
+    }
+
+    /* 5) 여학생 지원 가능 범위 (대전 학교만 고른 경우) */
+    var allDaejeon = chosen.every(function (s) { return s.region === '대전'; });
+    if (allDaejeon) {
+      blocks.push({
+        cls: '',
+        k: '여학생 지원 가능 범위',
+        html: '대전에는 여학생이 지원할 수 있는 자사고가 없어요(대전대성고·대전대신고는 남고). 충남삼성고·충남 소재 자공고도 충남 거주 요건이 있어 지원할 수 없고, 충남권에서는 전국단위 자율학교인 <strong>공주사대부고</strong>(여학생 타시도 37명) 등에 지원할 수 있어요.'
+      });
+    }
+
+    box.innerHTML = blocks.map(function (b) {
+      return '<div class="rule ' + b.cls + '"><span class="rule-k">' + b.k + '</span><p>' + b.html + '</p></div>';
+    }).join('');
+  }
+
+  function renderAll() {
+    renderSummary();
+    renderTab1();
+    renderTab2();
+    renderTab3();
+  }
+
+  /* ───────── 상태 변경 (사용자 동작 시에만 저장) ───────── */
+  function toggleArr(arr, id) {
+    var i = arr.indexOf(id);
+    if (i >= 0) arr.splice(i, 1); else arr.push(id);
+  }
+
+  function onOpt(kind, id) {
+    if (kind === 'dream') { toggleArr(state.dreams, id); lsSet('hsg_student_dream', JSON.stringify(state.dreams)); }
+    else if (kind === 'like') { toggleArr(state.likes, id); lsSet('hsg_likes', JSON.stringify(state.likes)); }
+    else if (kind === 'dislike') { toggleArr(state.dislikes, id); lsSet('hsg_dislikes', JSON.stringify(state.dislikes)); }
+    renderAll();
+  }
+
+  function setRank(id, rank) {
+    var idx = rank - 1;
+    if (state.ranks[idx] === id) {
+      state.ranks[idx] = null;
+      lsRemove('hsg_rank_' + rank);
+    } else {
+      for (var i = 0; i < 3; i++) {
+        if (state.ranks[i] === id) {
+          state.ranks[i] = null;
+          lsRemove('hsg_rank_' + (i + 1));
+        }
+      }
+      state.ranks[idx] = id;
+      lsSet('hsg_rank_' + rank, id);
+    }
+    renderAll();
+  }
+
+  function setTab(n) {
+    state.tab = n;
+    var steps = document.querySelectorAll('.step');
+    for (var i = 0; i < steps.length; i++) {
+      var on = Number(steps[i].dataset.tab) === n;
+      steps[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      steps[i].tabIndex = on ? 0 : -1;
+    }
+    var panels = document.querySelectorAll('.panel');
+    for (var j = 0; j < panels.length; j++) {
+      panels[j].hidden = Number(panels[j].dataset.panel) !== n;
+    }
+    window.scrollTo(0, 0);
+  }
+
+  /* ───────── 이벤트 연결 ───────── */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    var goto = t.closest('[data-goto]');
+    if (goto) { setTab(Number(goto.dataset.goto)); return; }
+
+    var step = t.closest('.step');
+    if (step) { setTab(Number(step.dataset.tab)); return; }
+
+    if (t.closest('#goRecommend')) { setTab(2); return; }
+
+    var f = t.closest('.filter-chip');
+    if (f) {
+      state.filter = f.dataset.filter;
+      if (state.filter === 'chungnam') $('girlsGuide').open = true;
+      renderTab2();
+      var againF = document.querySelector('.filter-chip[data-filter="' + f.dataset.filter + '"]');
+      if (againF) againF.focus({ preventScroll: true });
+      return;
+    }
+
+    var opt = t.closest('.opt');
+    if (opt) { onOpt(opt.dataset.kind, opt.dataset.id); return; }
+
+    var rb = t.closest('.rank-btn');
+    if (rb) {
+      var id = rb.dataset.id, rank = Number(rb.dataset.rank);
+      setRank(id, rank);
+      var again = document.querySelector('.rank-btn[data-id="' + id + '"][data-rank="' + rank + '"]');
+      if (again) again.focus({ preventScroll: true });
+      return;
+    }
+  });
+
+  /* 메모: 입력할 때만 hsg_memo 저장 */
+  var memoEl = $('hsgMemo');
+  memoEl.addEventListener('input', function () {
+    lsSet('hsg_memo', memoEl.value);
+    $('memoCount').textContent = memoEl.value.length + '자';
+  });
+
+  /* 처음부터 다시 고르기 (2단계 확인) */
+  $('resetBtn').addEventListener('click', function () {
+    $('resetBtn').hidden = true;
+    $('resetConfirm').hidden = false;
+  });
+  $('resetNo').addEventListener('click', function () {
+    $('resetConfirm').hidden = true;
+    $('resetBtn').hidden = false;
+  });
+  $('resetYes').addEventListener('click', function () {
+    for (var i = 0; i < KEYS.length; i++) lsRemove(KEYS[i]);
+    state.dreams = [];
+    state.likes = [];
+    state.dislikes = [];
+    state.ranks = [null, null, null];
+    state.filter = 'all';
+    memoEl.value = '';
+    $('memoCount').textContent = '0자';
+    $('resetConfirm').hidden = true;
+    $('resetBtn').hidden = false;
+    renderAll();
+  });
+
+  /* ───────── 시작 ───────── */
+  function init() {
+    loadState();
+    buildOptions();
+    memoEl.value = lsGet('hsg_memo') || '';
+    $('memoCount').textContent = memoEl.value.length + '자';
+    renderAll();
+    setTab(1);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
